@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 测试中间产物
+tests/_tmp/
+.pytest_cache/
+
+# 报告产物（本地生成，不入库）
+*.local.md
+报告_*.md
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
