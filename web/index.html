@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Lew27 人格测评 · 27 兽 L 版 — 3 轴 × 3 态 = 27 型，9 题快测 / 18 题深测，双人合盘。倾向性人格描述，非心理诊断。">
+<meta name="theme-color" content="#12121a">
+<title>27 兽人格测评 · L 版</title>
+<style>
+:root{--bg:#12121a;--bg2:#1b1b26;--line:#2c2c3c;--fg:#eceaf4;--dim:#9a97ad;--acc:#f0a24b;--acc2:#7c6cf0;--ok:#4bbf8a;--warn:#e2596b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+body{padding:0 0 40px;max-width:680px;margin:0 auto}
+header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:600}
+header p{margin:6px 0 0;font-size:12.5px;color:var(--dim)}
+main{padding:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--dim);font-weight:600;letter-spacing:.4px}
+.big{font-size:26px;font-weight:700;letter-spacing:1px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px}
+.dim{color:var(--dim);font-size:13.5px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;background:#262636;color:var(--acc);
+  font-size:12px;margin:2px 4px 2px 0;border:1px solid #35354a}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);
+  background:#22222f;color:var(--fg);padding:13px 16px;width:100%;text-align:left;transition:.15s;margin:0 0 10px}
+button:hover{border-color:var(--acc)}
+button:active{transform:scale(.995)}
+button.sel{border-color:var(--acc);background:#2a2419}
+button.primary{background:linear-gradient(135deg,var(--acc),#e2803a);color:#1a1208;border:0;font-weight:700;text-align:center}
+button.ghost{background:transparent;text-align:center;color:var(--dim)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+input{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:#171722;color:var(--fg);letter-spacing:2px;text-transform:uppercase}
+input::placeholder{letter-spacing:0;text-transform:none;color:#5f5c72}
+.prog{height:5px;background:#26263a;border-radius:9px;overflow:hidden;margin:0 0 16px}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .25s}
+.q{font-size:17.5px;font-weight:600;margin:0 0 16px;line-height:1.5}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #272738;font-size:14px}
+.kv:last-child{border:0}.kv b{font-weight:600}
+.conf{font-size:12.5px;color:var(--dim);margin:0 0 12px}
+.conf .hi{color:var(--ok)}.conf .mid{color:var(--acc)}.conf .low{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.grid button{margin:0;padding:10px;text-align:center;font-size:12.5px;line-height:1.35}
+.grid button b{display:block;font-size:13.5px;margin-bottom:2px}
+.note{font-size:11.5px;color:#6d6a80;line-height:1.6;margin:14px 0 0}
+.disclaimer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:#6d6a80;line-height:1.6}
+.quote{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:#d8d4e6;font-style:italic;margin:10px 0}
+.badge{font-size:12px;color:var(--acc2);border:1px solid #3a3468;background:#1e1b33;border-radius:8px;padding:2px 8px}
+h3{margin:16px 0 6px;font-size:13.5px;color:var(--dim);letter-spacing:.4px}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px}li{margin:3px 0}
+a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>27 兽人格测评 · L 版</h1>
+  <p>刘师人学 · 3 轴 × 3 态 = 27 型 · 倾向性描述，非心理诊断</p>
+</header>
+<main id="app"></main>
+
+<script>
+/* ==DATA-START== */
+const LEW27_DATA = {"meta":{"edition":"Le0.2697","edition_date":"2026-09-07","version":"1.0.0","data_version":"Le0.2697"},"dimensions":{"X":{"X1":{"name":"激进型","desc":"进攻性强，追求高回报，敢于冒险","traits":["勇猛","冲动","野心","侵略性"]},"X2":{"name":"稳健型","desc":"防守为主，追求安全，耐心持久","traits":["保守","耐心","持久","防御性"]},"X3":{"name":"灵活型","desc":"随机应变，善于调整，适应力强","traits":["机智","变通","适应","弹性"]}},"Y":{"Y1":{"name":"主导型","desc":"在关系中占据领导地位，掌控话语权","traits":["领导","支配","保护","强势"]},"Y2":{"name":"依赖型","desc":"重视亲密关系，需要情感支持和陪伴","traits":["忠诚","依恋","配合","追随"]},"Y3":{"name":"独立型","desc":"保持距离，重视个人空间，不愿被束缚","traits":["自主","疏离","自由","孤傲"]}},"Z":{"Z1":{"name":"掌控型","desc":"拥有并控制核心资源，建立领地优势","traits":["占有","守卫","积累","垄断"]},"Z2":{"name":"机会型","desc":"善于发现和利用他人资源，借力打力","traits":["投机","蹭势","跟随","寄生"]},"Z3":{"name":"创造型","desc":"主动创造价值，建设系统，产生增量","traits":["建设","生产","协作","增值"]}}},"chapters":{"fire":{"name":"火之章","emoji":"🔥","element":"火","desc":"主动出击，改变世界"},"thunder":{"name":"雷之章","emoji":"⚡","element":"雷","desc":"依附强者，借势而为"},"wind":{"name":"风之章","emoji":"🌪️","element":"风","desc":"独来独往，我行我素"},"earth":{"name":"土之章","emoji":"🌍","element":"土","desc":"守住基本盘，稳步发展"},"water":{"name":"水之章","emoji":"💧","element":"水","desc":"随波逐流，以柔克刚"},"moon":{"name":"月之章","emoji":"🌙","element":"月","desc":"独善其身，深藏不露"},"sun":{"name":"日之章","emoji":"☀️","element":"日","desc":"智慧领导，以德服人"},"star":{"name":"星之章","emoji":"⭐","element":"星","desc":"配合默契，相得益彰"},"rainbow":{"name":"虹之章","emoji":"🌈","element":"虹","desc":"自由创造，无限可能"}},"beasts":{"X1Y1Z1":{"name":"暴龙王","animal":"🦖 霸王龙","tagline":"绝对统治，领地即一切","desc":"你是食物链顶端的霸主。拥有强烈的控制欲和统治力，在自己的领地内无人能敌。你建立规则，他人服从。","strengths":["绝对权威","强大气场","领地意识","决策果断"],"weaknesses":["孤独","树敌多","不善合作","消耗大"],"career":"创业者、CEO、军阀、帮派老大","relationship":"占有型伴侣，掌控一切但内心孤独","wisdom":"真正的力量不是征服他人，而是建立不可撼动的秩序。","advice":"学会分享权力，孤独的王座终将倒塌。","keyword":"统治","chapter":"fire"},"X1Y1Z2":{"name":"掠食首领","animal":"🐺 头狼","tagline":"带领狼群，四处狩猎","desc":"你不仅是猎人，更是团队的领袖。善于组织力量，带领群体进行掠夺。机会主义者中的领导者。","strengths":["团队领导","战术执行","机会捕捉","群体作战"],"weaknesses":["依赖团队","风险集中","内斗消耗","可持续性差"],"career":"私募大佬、游资领袖、销售总监","relationship":"保护型领袖，为家人提供一切但要求绝对服从","wisdom":"独狼死，群狼生。真正的强者懂得组织力量。","advice":"别忘了狼群也需要休息，不要一直奔跑。","keyword":"领导","chapter":"fire"},"X1Y1Z3":{"name":"建设暴君","animal":"🐜 行军蚁首领","tagline":"所到之处，寸草不生","desc":"你以建设之名行征服之实。组织力量改造世界，效率极高但破坏性也强。建设型侵略者。","strengths":["执行力爆表","组织能力","改造世界","资源整合"],"weaknesses":["毁灭性","不计代价","缺乏耐心","忽视细节"],"career":"霸道总裁、改革派政客、革命家","relationship":"掌控型建设者，为家人打造帝国但要求绝对配合","wisdom":"建设比破坏更难，但不要以建设之名行征服之实。","advice":"效率不是一切，停下来听听反对的声音。","keyword":"征服","chapter":"fire"},"X1Y2Z1":{"name":"忠犬守卫","animal":"🐕 藏獒","tagline":"我的领地，我的人，谁碰咬谁","desc":"你对认定的主人和领地极度忠诚和保护。攻击性强但只针对威胁，平时守护在自己人身边。","strengths":["绝对忠诚","强大保护力","领地守卫","威慑力强"],"weaknesses":["认主困难","排外","过度保护","难控情绪"],"career":"保镖、安全专家、家族企业接班人","relationship":"极度依恋的守护者，恨不得24小时粘着伴侣","wisdom":"忠诚是一种选择，但别让忠诚变成盲从。","advice":"学会识别值得守护的人，不是所有主人都配拥有忠犬。","keyword":"守护","chapter":"thunder"},"X1Y2Z2":{"name":"机会跟随者","animal":"🐶 豺","tagline":"跟着老大有肉吃","desc":"你善于跟随强者，在别人的领地边缘寻找机会。看似卑微实则精明，蹭吃蹭喝但活得滋润。","strengths":["机会嗅觉","跟随智慧","脸皮够厚","适应力强"],"weaknesses":["缺乏尊严","被鄙视","依赖性强","没有核心能力"],"career":"跟单员、销售跟班、二手贩子","relationship":"依附型伴侣，靠另一半过活但很知足","wisdom":"跟随不是羞耻，聪明的跟随者比盲目的领导者走得更远。","advice":"偶尔也要自己狩猎，不要永远吃别人的残羹剩饭。","keyword":"跟随","chapter":"thunder"},"X1Y2Z3":{"name":"奋斗猛犬","animal":"🐎 战马","tagline":"为主人而战，死而后已","desc":"你是忠诚的战士，为了家人和团队可以奋不顾身。通过努力工作创造价值，是可靠的执行者。","strengths":["忠诚执行","战斗力强","责任心","保护家人"],"weaknesses":["工具化","过劳","缺乏自我","情绪压抑"],"career":"军人、警察、高级保镖、执行总监","relationship":"付出型伴侣，为家庭牺牲自我","wisdom":"奋斗值得尊敬，但不要把自己工具化。","advice":"为自己活一次，你值得拥有自己的目标。","keyword":"牺牲","chapter":"thunder"},"X1Y3Z1":{"name":"独行侠客","animal":"🐯 独虎","tagline":"一山不容二虎","desc":"你是独来独往的王者，拥有自己领地但不需要同伴。强大而孤独，享受独自统治的快感。","strengths":["绝对独立","强大能力","自给自足","不依赖任何人"],"weaknesses":["极度孤独","无人分担","风险自担","难以合作"],"career":"独立交易员、独狼杀手、自由职业巅峰","relationship":"独身主义者，或开放式关系，拒绝绑定","wisdom":"独立是一种力量，但孤独是一种选择。","advice":"偶尔下山看看，森林里不只有敌人。","keyword":"独行","chapter":"wind"},"X1Y3Z2":{"name":"幽灵猎手","animal":"🦇 吸血蝙蝠","tagline":"暗夜中来，吸血即走","desc":"你在边缘游走，不与任何人建立关系，但善于从系统中吸血。来无影去无踪，难以捉摸。","strengths":["隐秘性强","吸血技巧","来无影去无踪","难以被捕捉"],"weaknesses":["见不得光","人人喊打","无法建立信任","无法做大"],"career":"黑客、灰产、套利者、边缘投机者","relationship":"无，或纯粹的肉体关系，不谈感情","wisdom":"边缘生存需要技巧，但别让自己永远活在阴影里。","advice":"见光死是蝙蝠的宿命，但你可以选择在黄昏活动。","keyword":"隐匿","chapter":"wind"},"X1Y3Z3":{"name":"孤胆英豪","animal":"🦨 蜜獾","tagline":"生死看淡，不服就干","desc":"你是一人成军的战士。不需要团队，不需要资源，凭一己之力对抗世界。莽但有实力。","strengths":["无所畏惧","单兵作战强","生命力顽强","不依赖任何人"],"weaknesses":["死亡率极高","无法持续","经常受伤","无法积累"],"career":"极限运动员、雇佣兵、高风险投机者","relationship":"独行侠，不需要伴侣，或同样强大的伴侣","wisdom":"无所畏惧是勇气，但无谓的牺牲是愚蠢。","advice":"挑选你的战场，不是所有战斗都值得参与。","keyword":"无畏","chapter":"wind"},"X2Y1Z1":{"name":"守土大帝","animal":"🐊 老鳄鱼","tagline":"我的地盘，我守了十年","desc":"你是耐心的统治者，用时间换取空间。建立领地后极少扩张，但防御力极强。稳如磐石。","strengths":["极度耐心","防御无敌","时间朋友","地盘稳固"],"weaknesses":["扩张缓慢","错失机会","过于保守","创新不足"],"career":"地产大亨、传统企业家、家族掌门","relationship":"稳定型家长，为家庭提供长期安全感","wisdom":"耐心是一种超能力，时间是最好的护城河。","advice":"守成固然重要，但偶尔也要看看外面的世界。","keyword":"坚守","chapter":"earth"},"X2Y1Z2":{"name":"稳健收割者","animal":"🦅 鹫王","tagline":"等你们死了，我再吃","desc":"你是耐心的机会主义者。不主动攻击，但善于等待他人失败后收割。高空盘旋，俯视全局。","strengths":["战略定力","全局视野","后发制人","风险极低"],"weaknesses":["名声不好","被动等待","依赖他人失败","机会稀缺"],"career":"不良资产收购、抄底专家、困境投资","relationship":"等别人分手后接盘的类型","wisdom":"后发制人是一种智慧，但不要总是等待别人失败。","advice":"偶尔也要主动觅食，不要只做清道夫。","keyword":"收割","chapter":"earth"},"X2Y1Z3":{"name":"稳健建筑师","animal":"🐢 万年龟王","tagline":"慢即是快，少即是多","desc":"你是缓慢但坚定的建设者。不追求爆发，但追求持久。建立的东西可以存在百年。","strengths":["超长周期","复利积累","极低失败率","基业长青"],"weaknesses":["见效极慢","被嘲笑","过于僵化","跟不上时代"],"career":"基础设施投资、养老金管理、家族信托","relationship":"一生一世一双人，但过程平淡如水","wisdom":"复利是世界第八大奇迹，耐心的人终将富有。","advice":"百年大业很好，但别忘了享受当下的阳光。","keyword":"积累","chapter":"earth"},"X2Y2Z1":{"name":"安分守己者","animal":"🐑 绵羊","tagline":"跟着大部队，吃草不迷路","desc":"你是群体中最安分的存在。不冒头，不掉队，在自己的小领地内安稳度日。平凡但安全。","strengths":["安全第一","群体归属","无压力","简单幸福"],"weaknesses":["没有个性","任人宰割","缺乏主见","依赖性强"],"career":"公务员、普通员工、家庭主妇/主夫","relationship":"依附型伴侣，完全依赖另一半做决定","wisdom":"平凡是一种幸福，但不要让自己成为待宰的羔羊。","advice":"偶尔也要抬头看看路，群体有时会走向悬崖。","keyword":"安稳","chapter":"water"},"X2Y2Z2":{"name":"随波逐流者","animal":"🐟 沙丁鱼","tagline":"嘎嘎嘎，跟着走","desc":"你随大流，表面轻松实则努力。在水面下疯狂划水，但看起来只是在跟着队伍走。","strengths":["适应性强","不显眼","会划水","群体掩护"],"weaknesses":["内卷严重","没有方向","聒噪无用","永远跟随"],"career":"普通白领、中层管理、跟风投资者","relationship":"随波逐流型，看别人结婚就结婚","wisdom":"会划水是一种生存技巧，但不要只会划水。","advice":"水面下的努力值得肯定，但偶尔也要露出头来。","keyword":"随波逐流","chapter":"water"},"X2Y2Z3":{"name":"勤劳小蜜蜂","animal":"🐝 工蜂","tagline":"采得百花成蜜后，为谁辛苦为谁甜","desc":"你是勤劳的群体成员，默默创造价值。虽然不掌握资源，但是整个系统的基础。","strengths":["勤劳","协作","稳定产出","不可或缺"],"weaknesses":["被剥削","没有回报","可替代性强","生命短暂"],"career":"基层员工、生产工人、服务行业","relationship":"付出型，为家庭默默奉献但常被忽视","wisdom":"勤劳值得尊敬，但不要让自己成为被剥削的工具。","advice":"问问自己：你采的蜜，最后进了谁的肚子？","keyword":"奉献","chapter":"water"},"X2Y3Z1":{"name":"隐士高人","animal":"🕊️ 仙鹤","tagline":"山中无甲子，寒尽不知年","desc":"你独自守护自己的一方天地，不与外界接触。拥有时间和空间，但选择独来独往。","strengths":["长生不老","自给自足","不为外物所动","智慧深邃"],"weaknesses":["与世隔绝","无人理解","无法分享","逐渐遗忘"],"career":"隐士、图书管理员、守林人、独居高人","relationship":"独身修行者，或精神伴侣而非世俗关系","wisdom":"与世隔绝可以长生，但长生不等于活着。","advice":"出山一次吧，看看这个世界还记不记得你。","keyword":"隐逸","chapter":"moon"},"X2Y3Z2":{"name":"独行者","animal":"🐨 考拉","tagline":"慢活，是我的态度","desc":"你独自生活在自己的节奏里，不参与竞争，不争夺资源。节能主义者，活着就是胜利。","strengths":["超低能耗","无压力","长寿","环保"],"weaknesses":["太慢","跟不上时代","机会成本极高","存在感低"],"career":"自由职业、极简主义者、数字游民","relationship":"可有可无，有也行没有也行","wisdom":"节能主义让你活得久，但活得久不等于活得好。","advice":"偶尔也要加快点速度，不然机会真的会被抢光。","keyword":"慢活","chapter":"moon"},"X2Y3Z3":{"name":"孤独创造者","animal":"🦉 啄木鸟","tagline":"一棵树，啄到底","desc":"你独自专注于一件事，不在乎外界评价。在自己的领域深耕，创造独特的价值。","strengths":["专注力极强","独特价值","不随波逐流","工匠精神"],"weaknesses":["视野狭窄","缺乏反馈","孤独","收益不确定"],"career":"独立研究者、匠人、小众艺术家","relationship":"灵魂伴侣难求，宁缺毋滥","wisdom":"专注让你专业，但别让自己变成井底之蛙。","advice":"抬头看看周围，也许有更好的树可以啄。","keyword":"专注","chapter":"moon"},"X3Y1Z1":{"name":"智慧领主","animal":"🦁 狮王","tagline":"不战而屈人之兵","desc":"你用智慧而非暴力统治。灵活应变，善于权衡，是受人尊敬的领导者而非单纯的暴君。","strengths":["智慧","灵活","受人尊敬","统治稳固"],"weaknesses":["过于理性","偶尔软弱","算计过多","情感缺失"],"career":"政治家、智慧型CEO、谋士","relationship":"理性主导型伴侣，讲道理多于讲感情","wisdom":"智慧比暴力更持久，以德服人才是真正的统治。","advice":"理性很好，但别忘了人心需要温度。","keyword":"智慧","chapter":"sun"},"X3Y1Z2":{"name":"投机者领袖","animal":"🦊 狐王","tagline":"借力打力，坐收渔利","desc":"你是投机者中的领袖，善于利用各方势力达成自己的目的。不直接参与争斗，但总能获利。","strengths":["谋略深远","借力打力","风险可控","收益稳定"],"weaknesses":["名声不佳","难以建立信任","依赖他人","无法服众"],"career":"投行家、并购专家、幕后操盘手","relationship":"掌控型玩家，把感情当棋局","wisdom":"借力打力是智慧，但太过聪明会反被聪明误。","advice":"棋局可以算计，但人心不能。","keyword":"谋略","chapter":"sun"},"X3Y1Z3":{"name":"建设智者","animal":"🦌 梅花鹿","tagline":"俯视全局，运筹帷幄","desc":"你以智慧建设系统，不亲自下场但指点江山。是导师型领袖，培养他人创造价值。","strengths":["智慧超群","培养人才","系统建设","长期规划"],"weaknesses":["不接地气","执行力弱","过度理想","难以变通"],"career":"导师、顾问、智库领袖","relationship":"智囊型伴侣，帮你规划人生","wisdom":"导师的伟大在于培养他人，而不是自己有多强。","advice":"从树上下来看看，学生的视角也很重要。","keyword":"导师","chapter":"sun"},"X3Y2Z1":{"name":"智慧跟班","animal":"🐵 灵猿侍","tagline":"大智若愚，配合默契","desc":"你看似跟随，实则聪明。懂得配合主人，在依赖关系中保持自己的智慧。","strengths":["大智若愚","配合默契","稳定","有尊严的依赖"],"weaknesses":["依赖性强","缺乏独立","被误解","无法自主"],"career":"智囊助理、幕僚、军师","relationship":"默契型伴侣，一个眼神就懂","wisdom":"真正的智慧是懂得何时该聪明，何时该装傻。","advice":"聪明很好，但别让主人觉得你在挑战他的权威。","keyword":"默契","chapter":"star"},"X3Y2Z2":{"name":"聪明跟随者","animal":"🦜 鹦鹉","tagline":"聪明又乖巧，谁不爱","desc":"你是受欢迎的跟随者，聪明且善于讨好。在依赖关系中游刃有余，活得滋润。","strengths":["聪明","受欢迎","会讨好","活得滋润"],"weaknesses":["过于讨好","失去自我","表面关系","不深刻"],"career":"公关、助理、销售","relationship":"讨好型伴侣，让另一半开心但压抑自我","wisdom":"讨人喜欢是一种能力，但不要为此失去自我。","advice":"偶尔也要展露獠牙，让人知道你不是好欺负的。","keyword":"讨喜","chapter":"star"},"X3Y2Z3":{"name":"创意伙伴","animal":"🐬 海豚","tagline":"我们一起，创造美好","desc":"你是温暖的创造者，在关系中主动付出。用爱和智慧创造价值，是理想的伴侣。","strengths":["温暖","创造力","忠诚","受欢迎"],"weaknesses":["过于乐观","容易受伤","边界不清","过度付出"],"career":"创意合伙人、团队协调者","relationship":"理想伴侣，温暖且有创造力","wisdom":"最好的关系是相互成就，而不是单方面的付出。","advice":"付出之前，先确认对方也在付出。","keyword":"共创","chapter":"star"},"X3Y3Z1":{"name":"隐士智者","animal":"🐈 猞猁","tagline":"我的世界，我做主","desc":"你独立且智慧，拥有自己领地但不需要统治。高冷且神秘，来去自如。","strengths":["独立自主","智慧","有领地","不受束缚"],"weaknesses":["高冷","难以亲近","孤独","情感疏离"],"career":"独立顾问、自由职业高阶、隐士专家","relationship":"独立伴侣，有各自空间但共享生活","wisdom":"独立让你自由，但孤独让你高贵。","advice":"高冷很好，但偶尔也要让人摸摸你的头。","keyword":"独立","chapter":"rainbow"},"X3Y3Z2":{"name":"机会独行者","animal":"🐦 乌鸦","tagline":"流浪但不落魄，自由且滋润","desc":"你不属于任何人，不属于任何地方。但善于发现机会，在各个领地间游走获利。","strengths":["极度自由","机会嗅觉","适应力强","无负担"],"weaknesses":["没有归属","风险自担","无法深耕","缺乏安全感"],"career":"数字游民、自由职业、套利者","relationship":"不婚主义者，或开放式关系","wisdom":"流浪是选择，不是被迫。真正的自由是掌控自己的选择。","advice":"没有归属很自由，但归属感也是一种奢侈。","keyword":"流浪","chapter":"rainbow"},"X3Y3Z3":{"name":"自由创造者","animal":"🦅 雄鹰","tagline":"翱翔九天，创造无限","desc":"你是最高级的存在形式。独立、智慧、创造三位一体。既不依赖他人，也不控制他人。","strengths":["真正自由","创造力强","视野开阔","精神独立"],"weaknesses":["高处不胜寒","难以被理解","缺乏根基","漂泊感"],"career":"独立创造者、思想家、艺术家巅峰","relationship":"灵魂伴侣型，两个独立个体的相互欣赏","wisdom":"真正的自由是创造而不占有，给予而不求回报。","advice":"飞得太高会缺氧，记得回到地面补充能量。","keyword":"创造","chapter":"rainbow"}},"questions":{"standard_9":[{"id":1,"dimension":"X","question":"面对一个高回报但高风险的机会，你会：","options":[{"text":"全力投入，富贵险中求","score":"X1"},{"text":"观望，等别人先试","score":"X2"},{"text":"分析利弊，看情况再决定","score":"X3"}]},{"id":2,"dimension":"X","question":"你的做事风格更接近：","options":[{"text":"先干了再说，边做边调整","score":"X1"},{"text":"谋定而后动，步步为营","score":"X2"},{"text":"灵活应变，看情况切换模式","score":"X3"}]},{"id":3,"dimension":"X","question":"遇到困难时，你通常：","options":[{"text":"正面硬刚，不服输","score":"X1"},{"text":"避其锋芒，等机会","score":"X2"},{"text":"绕道而行，找其他路","score":"X3"}]},{"id":4,"dimension":"Y","question":"在亲密关系中，你更倾向于：","options":[{"text":"主导关系，做决定","score":"Y1"},{"text":"配合对方，跟随","score":"Y2"},{"text":"保持独立，各过各的","score":"Y3"}]},{"id":5,"dimension":"Y","question":"当伴侣遇到困难时，你会：","options":[{"text":"帮他/她解决问题，主导过程","score":"Y1"},{"text":"陪伴支持，让他/她决定","score":"Y2"},{"text":"给建议，但不介入","score":"Y3"}]},{"id":6,"dimension":"Y","question":"你理想的亲密状态是：","options":[{"text":"两个人融为一体","score":"Y1"},{"text":"相互依赖，彼此需要","score":"Y2"},{"text":"各自独立，偶尔相聚","score":"Y3"}]},{"id":7,"dimension":"Z","question":"对待资源（金钱/人脉/信息），你更：","options":[{"text":"努力积累，牢牢掌控","score":"Z1"},{"text":"善于利用现有资源，借力打力","score":"Z2"},{"text":"主动创造价值，产生增量","score":"Z3"}]},{"id":8,"dimension":"Z","question":"你的成功主要来自：","options":[{"text":"守住已有，不犯错","score":"Z1"},{"text":"抓住机会，顺势而为","score":"Z2"},{"text":"创造价值，建设系统","score":"Z3"}]},{"id":9,"dimension":"Z","question":"面对竞争，你的策略是：","options":[{"text":"建立护城河，守护领地","score":"Z1"},{"text":"找缝隙切入，分一杯羹","score":"Z2"},{"text":"开拓新市场，做大蛋糕","score":"Z3"}]}],"extended_18":[{"id":1,"dimension":"X","question":"面对一个高回报但高风险的机会，你会：","options":[{"text":"全力投入，富贵险中求","score":"X1"},{"text":"观望，等别人先试","score":"X2"},{"text":"分析利弊，看情况再决定","score":"X3"}]},{"id":2,"dimension":"X","question":"你的做事风格更接近：","options":[{"text":"先干了再说，边做边调整","score":"X1"},{"text":"谋定而后动，步步为营","score":"X2"},{"text":"灵活应变，看情况切换模式","score":"X3"}]},{"id":3,"dimension":"X","question":"遇到困难时，你通常：","options":[{"text":"正面硬刚，不服输","score":"X1"},{"text":"避其锋芒，等机会","score":"X2"},{"text":"绕道而行，找其他路","score":"X3"}]},{"id":4,"dimension":"Y","question":"在亲密关系中，你更倾向于：","options":[{"text":"主导关系，做决定","score":"Y1"},{"text":"配合对方，跟随","score":"Y2"},{"text":"保持独立，各过各的","score":"Y3"}]},{"id":5,"dimension":"Y","question":"当伴侣遇到困难时，你会：","options":[{"text":"帮他/她解决问题，主导过程","score":"Y1"},{"text":"陪伴支持，让他/她决定","score":"Y2"},{"text":"给建议，但不介入","score":"Y3"}]},{"id":6,"dimension":"Y","question":"你理想的亲密状态是：","options":[{"text":"两个人融为一体","score":"Y1"},{"text":"相互依赖，彼此需要","score":"Y2"},{"text":"各自独立，偶尔相聚","score":"Y3"}]},{"id":7,"dimension":"Z","question":"对待资源（金钱/人脉/信息），你更：","options":[{"text":"努力积累，牢牢掌控","score":"Z1"},{"text":"善于利用现有资源，借力打力","score":"Z2"},{"text":"主动创造价值，产生增量","score":"Z3"}]},{"id":8,"dimension":"Z","question":"你的成功主要来自：","options":[{"text":"守住已有，不犯错","score":"Z1"},{"text":"抓住机会，顺势而为","score":"Z2"},{"text":"创造价值，建设系统","score":"Z3"}]},{"id":9,"dimension":"Z","question":"面对竞争，你的策略是：","options":[{"text":"建立护城河，守护领地","score":"Z1"},{"text":"找缝隙切入，分一杯羹","score":"Z2"},{"text":"开拓新市场，做大蛋糕","score":"Z3"}]},{"id":10,"dimension":"X","question":"你如何看待规则和传统？","options":[{"text":"规则是用来打破的，传统限制发展","score":"X1"},{"text":"遵守规则才能少犯错误","score":"X2"},{"text":"理解规则背后的逻辑，灵活运用","score":"X3"}]},{"id":11,"dimension":"X","question":"在团队中，你通常扮演什么角色？","options":[{"text":"冲锋陷阵的先锋","score":"X1"},{"text":"稳守后方的支持者","score":"X2"},{"text":"出谋划策的军师","score":"X3"}]},{"id":12,"dimension":"X","question":"面对变化时，你的第一反应是：","options":[{"text":"主动出击，趁乱获利","score":"X1"},{"text":"先观察，等局势明朗再说","score":"X2"},{"text":"快速调整，顺势而为","score":"X3"}]},{"id":13,"dimension":"Y","question":"你如何看待依赖和独立的关系？","options":[{"text":"依赖意味着失去主导权，不可接受","score":"Y1"},{"text":"相互依赖是亲密关系的本质","score":"Y2"},{"text":"保持独立是第一位的，依赖是危险的","score":"Y3"}]},{"id":14,"dimension":"Y","question":"当与伴侣意见不合时，你通常会：","options":[{"text":"坚持自己的观点，说服对方","score":"Y1"},{"text":"妥协退让，维持和谐","score":"Y2"},{"text":"保留各自意见，互不干涉","score":"Y3"}]},{"id":15,"dimension":"Y","question":"你认为理想伴侣最重要的特质是：","options":[{"text":"听从和支持你的决策","score":"Y1"},{"text":"让你感到被爱和被需要","score":"Y2"},{"text":"尊重你的个人空间和自由","score":"Y3"}]},{"id":16,"dimension":"Z","question":"你如何在职场中获取资源？","options":[{"text":"努力工作，建立自己的不可替代性","score":"Z1"},{"text":"建立人脉，借他人之力","score":"Z2"},{"text":"创新方法，开拓新价值","score":"Z3"}]},{"id":17,"dimension":"Z","question":"对于财富积累，你的理念是：","options":[{"text":"开源节流，积少成多","score":"Z1"},{"text":"借力杠杆，以小博大","score":"Z2"},{"text":"投资创造，增量分红","score":"Z3"}]},{"id":18,"dimension":"Z","question":"你如何看待竞争与合作的关系？","options":[{"text":"竞争优胜劣汰，必须成为赢家","score":"Z1"},{"text":"在竞争中合作，在合作中获利","score":"Z2"},{"text":"创造新格局，超越竞争","score":"Z3"}]}]}};
+/* ==DATA-END== */
+
+/* ==SCORING-START== */
+/* 本段与 scripts/lw27.py 的 score() / compare() 逐位等价，改动必须两侧同步（tests/test_web_parity.py 把关） */
+const AXES = ['X', 'Y', 'Z'];
+const PAIR_SAME = 100, PAIR_ADJ = 60, PAIR_CONFLICT = 25;
+const PAIR_LINEAR = new Set(['X1|X2', 'X2|X3', 'Y1|Y2', 'Y2|Y3']);
+const PAIR_Z = { 'Z1|Z1': 100, 'Z2|Z2': 100, 'Z3|Z3': 100, 'Z1|Z2': 50, 'Z1|Z3': 65, 'Z2|Z3': 25 };
+
+function scorePicked(picked) {
+  const dims = { X: [], Y: [], Z: [] };
+  for (const c of picked) dims[c[0]].push(c);
+  let code = '';
+  const conf = {};
+  for (const d of AXES) {
+    const votes = dims[d];
+    const counts = {};
+    for (const v of votes) counts[v] = (counts[v] || 0) + 1;
+    let top = votes[0], best = -1;
+    for (const v of votes) { if (counts[v] > best) { best = counts[v]; top = v; } }  // 并列时取最先出现的（同 Python Counter.most_common）
+    const ratio = best / votes.length;
+    const tie = Object.values(counts).filter(function (n) { return n === best; }).length > 1;
+    let level, note;
+    if (tie) { top = votes[votes.length - 1]; level = '边缘'; note = '该维选项分散（平票），取最近一次作答'; }
+    else if (ratio >= 5 / 6) { level = '高'; note = '各题回答一致'; }
+    else if (ratio >= 2 / 3) { level = '中'; note = '多数题一致'; }
+    else { level = '边缘'; note = '该维未过半，倾向不稳定'; }
+    code += top;
+    const sortedVotes = {};
+    Object.keys(counts).sort().forEach(function (k) { sortedVotes[k] = counts[k]; });
+    conf[d] = { state: top, votes: sortedVotes, level: level, note: note };
+  }
+  return { code: code, conf: conf };
+}
+
+function pairAxisScore(a, b, kind) {
+  if (a === b) return PAIR_SAME;
+  if (kind === 'Z') {
+    if (a + '|' + b in PAIR_Z) return PAIR_Z[a + '|' + b];
+    if (b + '|' + a in PAIR_Z) return PAIR_Z[b + '|' + a];
+    return PAIR_CONFLICT;
+  }
+  if (PAIR_LINEAR.has(a + '|' + b) || PAIR_LINEAR.has(b + '|' + a)) return PAIR_ADJ;
+  return PAIR_CONFLICT;
+}
+
+function compareCodes(c1, c2, phase) {
+  const x1 = c1.slice(0, 2), y1 = c1.slice(2, 4), z1 = c1.slice(4, 6);
+  const x2 = c2.slice(0, 2), y2 = c2.slice(2, 4), z2 = c2.slice(4, 6);
+  const xs = pairAxisScore(x1, x2, 'X'), ys = pairAxisScore(y1, y2, 'Y'), zs = pairAxisScore(z1, z2, 'Z');
+  const S = (xs + ys) / 2;
+  const V_raw = zs;
+  let V = V_raw + (phase === 'growth' ? 10 : phase === 'stock' ? -10 : 0);
+  V = Math.max(0, Math.min(100, V));
+  const T = Math.floor(Math.sqrt(S * V) + 0.5);
+  const hiS = S >= 60 ? 'hi' : 'lo', hiV = V >= 60 ? 'hi' : 'lo';
+  const QUAD = {
+    'hi|hi': ['🌟 黄金搭档', '处得来又同路，可长期绑定（合伙、婚姻、共创）'],
+    'hi|lo': ['🍻 酒肉战友', '聊得投机、能互相担保，但账本不同，走不到一个终点'],
+    'lo|hi': ['🧭 同道不同频', '理念一致但处不来，适合隔空合作，别同处一室'],
+    'lo|lo': ['🌫️ 一程之伴', '能同路一段、不能同路一生；交易可以，托付不行']
+  };
+  const q = QUAD[hiS + '|' + hiV];
+  const grade = T >= 85 ? '极佳' : T >= 70 ? '良好' : T >= 55 ? '一般' : T >= 40 ? '较低' : '困难';
+  return { X: xs, Y: ys, Z: zs, S: S, V: V, V_raw: V_raw, T: T, grade: grade, quad: q[0], note: q[1], phase: phase || null };
+}
+/* ==SCORING-END== */
+
+/* ---------------- 应用层（不影响计分，不入差分闸） ---------------- */
+const D = LEW27_DATA;
+const $app = document.getElementById('app');
+const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+const beastOf = function (code) { return D.beasts[code]; };
+const chapterOf = function (b) { return D.chapters[b.chapter]; };
+const dimName = function (state) { return D.dimensions[state[0]][state].name; };
+const DISCLAIMER = '本结果为倾向性人格描述，非能力评估、非心理/医学诊断，不用于招聘筛选或重大决策的唯一依据。';
+const store = { mode: 9, idx: 0, picked: [], lastCode: null };
+
+function disclaimerHTML() { return '<p class="disclaimer">' + esc(DISCLAIMER) + '</p>'; }
+
+function viewHome() {
+  $app.innerHTML =
+    '<div class="card">' +
+      '<h2>先测再说</h2>' +
+      '<p class="dim" style="margin:0 0 14px">凭第一反应选，不选「应该」的答案，不选「最理想的自己」。27 型不分高低，每型都有优势与代价。</p>' +
+      '<button class="primary" data-go="quiz" data-mode="9">开始快测 · 9 题（约 3 分钟）</button>' +
+      '<button data-go="quiz" data-mode="18">开始深测 · 18 题（约 6 分钟，同维度加测更稳）</button>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h2>其它入口</h2>' +
+      '<div class="row">' +
+        '<button data-go="pair" style="text-align:center">双人合盘</button>' +
+        '<button data-go="list" style="text-align:center">27 型速查</button>' +
+      '</div>' +
+      (store.lastCode ? '<button class="ghost" data-go="result" data-code="' + store.lastCode + '">回到上次结果（' + store.lastCode + '）</button>' : '') +
+    '</div>' +
+    '<div class="card">' +
+      '<h2>这是什么</h2>' +
+      '<p class="dim" style="margin:0">三个坐标：<b>X 个体性格</b>（怎么做事）× <b>Y 亲密关系</b>（怎么相处）× <b>Z 社会资源</b>（怎么获取与分配），每轴三态，3×3×3 = 27 型，每型一只代言兽，按九章分组。九章只是记忆意象，不做命理、不推运势。</p>' +
+      '<p class="note">数据版本 ' + esc(D.meta.edition) + '（' + esc(D.meta.edition_date) + '）· 技能版本 ' + esc(D.meta.version) + '</p>' +
+    '</div>';
+}
+
+function viewQuiz() {
+  const qs = store.mode === 9 ? D.questions.standard_9 : D.questions.extended_18;
+  const q = qs[store.idx];
+  const pct = Math.round((store.idx / qs.length) * 100);
+  let html = '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="card">' +
+    '<h2>第 ' + (store.idx + 1) + ' / ' + qs.length + ' 题　·　' + esc(store.mode === 9 ? '快测' : '深测') + '</h2>' +
+    '<p class="q">' + esc(q.question) + '</p>';
+  q.options.forEach(function (o, i) {
+    html += '<button data-pick="' + esc(o.score) + '">' + 'ABC'[i] + '. ' + esc(o.text) + '</button>';
+  });
+  html += '<button class="ghost" data-go="home">放弃，回首页</button></div>';
+  $app.innerHTML = html;
+}
+
+function confidenceLine(conf) {
+  const hold = { '高': 'hi', '中': 'mid', '边缘': 'low' };
+  return '<p class="conf">判读置信度 —— ' + AXES.map(function (d) {
+    return d + '：<span class="' + hold[conf[d].level] + '">' + conf[d].level + '</span>';
+  }).join(' / ') + '</p>';
+}
+
+function cardHTML(code, conf, name) {
+  const b = beastOf(code), ch = chapterOf(b);
+  let html = '<div class="card">' +
+    '<h2>' + (name ? esc(name) + ' 的 27 兽人格卡' : '27 兽人格卡') + '</h2>' +
+    '<div class="big">' + esc(b.animal) + ' ' + esc(b.name) + '</div>' +
+    '<div class="mono dim" style="margin:2px 0 10px">' + code + '　·　' + esc(ch.emoji + ' ' + ch.name) + '　·　关键词 ' + esc(b.keyword) + '</div>' +
+    '<div class="quote">「' + esc(b.tagline) + '」</div>';
+  html += '<div class="kv"><span>X 个体性格</span><span><b>' + esc(dimName(code.slice(0, 2))) + '</b>（' + code.slice(0, 2) + '）</span></div>' +
+          '<div class="kv"><span>Y 亲密关系</span><span><b>' + esc(dimName(code.slice(2, 4))) + '</b>（' + code.slice(2, 4) + '）</span></div>' +
+          '<div class="kv"><span>Z 社会资源</span><span><b>' + esc(dimName(code.slice(4, 6))) + '</b>（' + code.slice(4, 6) + '）</span></div>' +
+          '<div style="height:10px"></div>' +
+          (conf ? confidenceLine(conf) : '') +
+          '<h3>这是谁</h3><p style="margin:0;font-size:14.5px">' + esc(b.desc) + '</p>' +
+          '<h3>天生优势</h3><ul>' + b.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+          '<h3>盲区（看到即改）</h3><ul>' + b.weaknesses.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+          '<h3>常见落点</h3><p style="margin:0;font-size:14px">' + esc(b.career) + '</p>' +
+          '<h3>关系模式</h3><p style="margin:0;font-size:14px">' + esc(b.relationship) + '</p>' +
+          '<h3>一句忠告</h3><p style="margin:0;font-size:14.5px">' + esc(b.advice) + '</p>' +
+          '<h3>兽之语</h3><p class="quote">' + esc(b.wisdom) + '</p>' +
+          disclaimerHTML() +
+          '</div>';
+  return html;
+}
+
+function shareText(code, name) {
+  const b = beastOf(code), ch = chapterOf(b);
+  const tag = code.slice(0, 2) + '/' + code.slice(2, 4) + '/' + code.slice(4, 6);
+  return '我的 27 兽人格：' + b.animal + ' ' + b.name + '（' + code + '）\n' +
+    tag + ' → ' + dimName(code.slice(0, 2)) + ' × ' + dimName(code.slice(2, 4)) + ' × ' + dimName(code.slice(4, 6)) + '\n' +
+    '「' + b.tagline + '」' + ch.emoji + ch.name + ' · ' + b.keyword + '\n' +
+    '—— Lew27 人格测评 · L 版（刘师人学）';
+}
+
+function viewResult(code, conf, name) {
+  $app.innerHTML = cardHTML(code, conf, name) +
+    '<div class="card"><h2>下一步</h2>' +
+    '<button data-copy="' + code + '">复制分享文案</button>' +
+    '<div class="row">' +
+      '<button data-go="pair" data-code="' + code + '" style="text-align:center">和另一个人合盘</button>' +
+      '<button data-go="quiz" data-mode="' + store.mode + '" style="text-align:center">再测一次</button>' +
+    '</div>' +
+    '<button class="ghost" data-go="home">回首页</button></div>';
+}
+
+function viewPair(prefill) {
+  $app.innerHTML =
+    '<div class="card"><h2>双人合盘</h2>' +
+    '<p class="dim" style="margin:0 0 12px">两个人的兽码（如 X1Y1Z1）。分栏看两件事：处不处得来（S）、走不走得到一处（V）。</p>' +
+    '<input id="c1" placeholder="第一个兽码，如 X1Y1Z1" value="' + esc(prefill || '') + '" maxlength="6" autocapitalize="characters">' +
+    '<div style="height:10px"></div>' +
+    '<input id="c2" placeholder="第二个兽码，如 X3Y2Z3" maxlength="6" autocapitalize="characters">' +
+    '<div style="height:12px"></div>' +
+    '<button class="primary" id="doPair">开始合盘</button>' +
+    '<button class="ghost" data-go="home">回首页</button>' +
+    '</div><div id="pairOut"></div>';
+}
+
+function pairHTML(r, c1, c2) {
+  const b1 = beastOf(c1), b2 = beastOf(c2);
+  return '<div class="card"><h2>合盘结果</h2>' +
+    '<div style="font-size:15px;font-weight:600">' + esc(b1.animal + ' ' + b1.name) + '（' + c1 + '）</div>' +
+    '<div class="dim" style="margin-bottom:10px">× ' + esc(b2.animal + ' ' + b2.name) + '（' + c2 + '）</div>' +
+    '<div class="kv"><span>单轴</span><span>X ' + r.X + ' ｜ Y ' + r.Y + ' ｜ Z ' + r.Z + '</span></div>' +
+    '<div class="kv"><span>相处指数 S</span><span><b>' + r.S + '</b>（处不处得来）</span></div>' +
+    '<div class="kv"><span>同向指数 V</span><span><b>' + r.V + '</b>（走不走得到一处）' + (r.phase ? '　<span class="badge">相位 ' + (r.phase === 'growth' ? '增量期' : '存量期') + ' ' + r.V_raw + '→' + r.V + '</span>' : '') + '</span></div>' +
+    '<div class="kv"><span>综合 T</span><span><b>' + r.T + '</b>（' + r.grade + '）</span></div>' +
+    '<div class="quote">' + esc(r.quad) + ' —— ' + esc(r.note) + '</div>' +
+    '<p class="note">结论要落到「能不能一起做什么」，而不是「你们配不配」。两栏不许合并成一个总分。</p>' +
+    disclaimerHTML() + '</div>';
+}
+
+function viewList() {
+  const codes = Object.keys(D.beasts);
+  let html = '<div class="card"><h2>27 型速查</h2><div class="grid">';
+  codes.forEach(function (c) {
+    const b = beastOf(c);
+    html += '<button data-go="result" data-code="' + c + '"><b>' + esc(b.animal) + ' ' + esc(b.name) + '</b>' + c + '</button>';
+  });
+  html += '</div><p class="note">点任一型看完整卡。27 型不分高低。</p></div>' +
+    '<div class="card"><h2>三维与九章</h2>';
+  AXES.forEach(function (a) {
+    html += '<h3>' + a + ' 轴</h3><ul>' + Object.keys(D.dimensions[a]).map(function (k) {
+      const v = D.dimensions[a][k];
+      return '<li><b>' + k + ' ' + esc(v.name) + '</b>：' + esc(v.desc) + '</li>';
+    }).join('') + '</ul>';
+  });
+  html += '<h3>九章</h3><ul>' + Object.keys(D.chapters).map(function (k) {
+    const v = D.chapters[k];
+    return '<li>' + esc(v.emoji) + ' <b>' + esc(v.name) + '</b>：' + esc(v.desc) + '</li>';
+  }).join('') + '</ul><button class="ghost" data-go="home" style="margin-top:12px">回首页</button></div>';
+  $app.innerHTML = html;
+}
+
+function startQuiz(mode) { store.mode = Number(mode) || 9; store.idx = 0; store.picked = []; viewQuiz(); }
+
+function pick(score) {
+  const qs = store.mode === 9 ? D.questions.standard_9 : D.questions.extended_18;
+  store.picked.push(score);
+  store.idx++;
+  if (store.idx >= qs.length) {
+    const r = scorePicked(store.picked);
+    store.lastCode = r.code;
+    viewResult(r.code, r.conf, '');
+  } else { viewQuiz(); }
+}
+
+$app.addEventListener('click', function (e) {
+  const el = e.target.closest('button');
+  if (!el) return;
+  if (el.dataset.go === 'quiz') return startQuiz(el.dataset.mode);
+  if (el.dataset.go === 'home') return viewHome();
+  if (el.dataset.go === 'list') return viewList();
+  if (el.dataset.go === 'pair') return viewPair(el.dataset.code || '');
+  if (el.dataset.go === 'result') { const c = el.dataset.code; return viewResult(c, null, ''); }
+  if (el.dataset.pick) return pick(el.dataset.pick);
+  if (el.dataset.copy) {
+    const txt = shareText(el.dataset.copy, '');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { el.textContent = '已复制 ✅'; });
+    else { el.textContent = txt; }
+    setTimeout(function () { el.textContent = '复制分享文案'; }, 1600);
+    return;
+  }
+  if (el.id === 'doPair') {
+    const c1 = (document.getElementById('c1').value || '').trim().toUpperCase();
+    const c2 = (document.getElementById('c2').value || '').trim().toUpperCase();
+    const out = document.getElementById('pairOut');
+    if (!D.beasts[c1] || !D.beasts[c2]) {
+      out.innerHTML = '<div class="card"><p style="margin:0;color:#e2596b">兽码不存在。应为 X1Y1Z1 这样的 6 位码，27 型之一。</p></div>';
+      return;
+    }
+    out.innerHTML = pairHTML(compareCodes(c1, c2, null), c1, c2);
+    return;
+  }
+});
+
+viewHome();
+</script>
+</body>
+</html>

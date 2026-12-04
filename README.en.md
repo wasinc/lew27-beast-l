@@ -47,6 +47,12 @@ python3 scripts/lw27.py check                    # data self-check
 - `--format md|txt|json` (pair: `txt|json`), `--out FILE` writes to disk
 - On Windows use `python` if `python3` is absent; UTF-8 output is reconfigured internally so cp936 consoles don't crash on emoji
 
+### Web version (single file, offline)
+
+Open **`web/index.html`** in any browser — one file, no dependencies, offline, mobile-first: take the test, get the card, copy a share line, run two-person pairing, browse all 27 types.
+
+The page's data is injected by `scripts/build_web.py` from `references/*.json`; **never hand-edit data in the HTML**. After changing types or items, re-run the generator and let the differential test prove the page and the CLI agree bit-for-bit.
+
 ### Install as an Agent skill
 
 The repo root *is* the skill root:
@@ -77,24 +83,35 @@ Conclusions must answer "what can you build together", not "are you a match".
 ```
 lew27-beast-l/
 ├── SKILL.md                    # Agent skill definition (repo root = skill root)
-├── scripts/lw27.py             # engine: quiz / scoring / card / pairing (zero deps)
+├── scripts/
+│   ├── lw27.py                 # engine: quiz / scoring / card / pairing (zero deps)
+│   └── build_web.py            # injects data into the web template → single-file web/index.html
 ├── references/
 │   ├── beasts-27.json          # 27 types × 12 fields — edit content here only
 │   ├── questions-9-18.json     # 9-item quick + 18-item deep item bank
 │   ├── types-quickref.md       # generated cheat sheet — do not hand-edit
 │   └── interpretation-guide.md # interpretation rules, confidence wording, red lines
 ├── templates/                  # md / txt report templates
-└── tests/test_lw27.py          # 90-check self-test, zero dependencies
+├── web/
+│   ├── index.template.html     # template incl. the scoring slice (equivalent to Python)
+│   └── index.html              # generated: single-file offline page
+└── tests/
+    ├── test_lw27.py            # gate 1 · 91 self-checks, zero dependencies
+    └── test_web_parity.py      # gate 2 · page ≡ CLI bit-for-bit (needs node)
 ```
 
-## Verification
+## Verification (two gates, both required)
 
 ```bash
-python3 tests/test_lw27.py     # 90 checks: data / item bank / parsing / scoring / rendering / pairing / CLI
-python3 scripts/lw27.py check  # data self-check incl. render coverage and disclaimer sentinel
+python3 scripts/build_web.py            # regenerate the page after any data change
+python3 tests/test_lw27.py              # gate 1: 91 checks, zero deps
+python3 tests/test_web_parity.py        # gate 2: 1800 differential cases, needs node
+python3 scripts/build_web.py --check    # fail if web/index.html lags behind the data
 ```
 
-Both must be green before committing any change to items or type data.
+Gate 2 slices the scoring code out of `web/index.html`, runs it in node against the same random answer sets and beast codes as Python (including tie and no-majority edge cases), and compares **the beast code, each axis state, each axis confidence, vote tallies, S/V/T, grade and quadrant**. Zero differences allowed. This gate already caught a real design defect: with confidence tiers at "≥2/3 high / >1/2 medium" the medium tier was **unreachable** for 3-vote and 6-vote axes (a dead tier); tiers are now ≥5/6 high / ≥2/3 medium / else low, all three reachable.
+
+Both gates must be green before committing any change to items or type data.
 
 ## Data version
 

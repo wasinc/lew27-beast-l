@@ -99,7 +99,7 @@ check("全一致 → 码", code == "X1Y2Z3", code)
 check("全一致 → 高置信度", all(v["level"] == "高" for v in conf.values()), conf)
 
 code, conf = lw27.score(["X1", "X1", "X2"] + ["Y1", "Y1", "Y1"] + ["Z2", "Z2", "Z2"])
-check("2-1 多数 → 高", conf["X"]["level"] == "高" and code.startswith("X1"), conf["X"])
+check("2-1 多数 → 中", conf["X"]["level"] == "中" and code.startswith("X1"), conf["X"])
 
 code, conf = lw27.score(["X1", "X2", "X3"] + ["Y1", "Y1", "Y1"] + ["Z2", "Z2", "Z2"])
 check("1-1-1 平票 → 边缘", conf["X"]["level"] == "边缘", conf["X"])
@@ -115,10 +115,18 @@ check("深测 3-3 平票 → 边缘", conf["X"]["level"] == "边缘", conf["X"])
 check("深测 3-3 平票 → 取最后一次作答", conf["X"]["state"] == "X2", conf["X"])
 
 code, conf = lw27.score(["X1"] * 4 + ["X2", "X3"] + ["Y1"] * 6 + ["Z1"] * 6)
-check("深测 4-1-1 (2/3) → 高", conf["X"]["level"] == "高", conf["X"])
+check("深测 4-1-1 (2/3) → 中", conf["X"]["level"] == "中", conf["X"])
 
 code, conf = lw27.score(["X1"] * 5 + ["X2"] + ["Y1"] * 6 + ["Z1"] * 6)
-check("深测 5-1 → 高", conf["X"]["level"] == "高", conf["X"])
+check("深测 5-1 (5/6) → 高", conf["X"]["level"] == "高", conf["X"])
+
+# 三档必须都可达（否则就是死档：早期 中 档在 3/6 题量下永远算不出来）
+seen = set()
+for picked in (["X1"] * 3, ["X1", "X1", "X2"], ["X1", "X2", "X3"],
+               ["X1"] * 6, ["X1"] * 5 + ["X2"], ["X1"] * 4 + ["X2", "X3"],
+               ["X1"] * 3 + ["X2"] * 2 + ["X3"], ["X1"] * 3 + ["X2"] * 3):
+    seen.add(lw27.score(picked + ["Y1"] * len(picked) + ["Z1"] * len(picked))[1]["X"]["level"])
+check("置信度三档均可达", seen == {"高", "中", "边缘"}, seen)
 
 # ---------------- 5. 出卡渲染 ----------------
 for c in BEASTS:

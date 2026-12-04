@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Lew27 人格测评 · 27 兽 L 版 — 3 轴 × 3 态 = 27 型，9 题快测 / 18 题深测，双人合盘。倾向性人格描述，非心理诊断。">
+<meta name="theme-color" content="#12121a">
+<title>27 兽人格测评 · L 版</title>
+<style>
+:root{--bg:#12121a;--bg2:#1b1b26;--line:#2c2c3c;--fg:#eceaf4;--dim:#9a97ad;--acc:#f0a24b;--acc2:#7c6cf0;--ok:#4bbf8a;--warn:#e2596b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+body{padding:0 0 40px;max-width:680px;margin:0 auto}
+header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:600}
+header p{margin:6px 0 0;font-size:12.5px;color:var(--dim)}
+main{padding:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--dim);font-weight:600;letter-spacing:.4px}
+.big{font-size:26px;font-weight:700;letter-spacing:1px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1px}
+.dim{color:var(--dim);font-size:13.5px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;background:#262636;color:var(--acc);
+  font-size:12px;margin:2px 4px 2px 0;border:1px solid #35354a}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);
+  background:#22222f;color:var(--fg);padding:13px 16px;width:100%;text-align:left;transition:.15s;margin:0 0 10px}
+button:hover{border-color:var(--acc)}
+button:active{transform:scale(.995)}
+button.sel{border-color:var(--acc);background:#2a2419}
+button.primary{background:linear-gradient(135deg,var(--acc),#e2803a);color:#1a1208;border:0;font-weight:700;text-align:center}
+button.ghost{background:transparent;text-align:center;color:var(--dim)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+input{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:#171722;color:var(--fg);letter-spacing:2px;text-transform:uppercase}
+input::placeholder{letter-spacing:0;text-transform:none;color:#5f5c72}
+.prog{height:5px;background:#26263a;border-radius:9px;overflow:hidden;margin:0 0 16px}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .25s}
+.q{font-size:17.5px;font-weight:600;margin:0 0 16px;line-height:1.5}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #272738;font-size:14px}
+.kv:last-child{border:0}.kv b{font-weight:600}
+.conf{font-size:12.5px;color:var(--dim);margin:0 0 12px}
+.conf .hi{color:var(--ok)}.conf .mid{color:var(--acc)}.conf .low{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.grid button{margin:0;padding:10px;text-align:center;font-size:12.5px;line-height:1.35}
+.grid button b{display:block;font-size:13.5px;margin-bottom:2px}
+.note{font-size:11.5px;color:#6d6a80;line-height:1.6;margin:14px 0 0}
+.disclaimer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:#6d6a80;line-height:1.6}
+.quote{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:#d8d4e6;font-style:italic;margin:10px 0}
+.badge{font-size:12px;color:var(--acc2);border:1px solid #3a3468;background:#1e1b33;border-radius:8px;padding:2px 8px}
+h3{margin:16px 0 6px;font-size:13.5px;color:var(--dim);letter-spacing:.4px}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px}li{margin:3px 0}
+a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>27 兽人格测评 · L 版</h1>
+  <p>刘师人学 · 3 轴 × 3 态 = 27 型 · 倾向性描述，非心理诊断</p>
+</header>
+<main id="app"></main>
+
+<script>
+/* ==DATA-START== */
+const LEW27_DATA = /*__LEW27_DATA__*/null;
+/* ==DATA-END== */
+
+/* ==SCORING-START== */
+/* 本段与 scripts/lw27.py 的 score() / compare() 逐位等价，改动必须两侧同步（tests/test_web_parity.py 把关） */
+const AXES = ['X', 'Y', 'Z'];
+const PAIR_SAME = 100, PAIR_ADJ = 60, PAIR_CONFLICT = 25;
+const PAIR_LINEAR = new Set(['X1|X2', 'X2|X3', 'Y1|Y2', 'Y2|Y3']);
+const PAIR_Z = { 'Z1|Z1': 100, 'Z2|Z2': 100, 'Z3|Z3': 100, 'Z1|Z2': 50, 'Z1|Z3': 65, 'Z2|Z3': 25 };
+
+function scorePicked(picked) {
+  const dims = { X: [], Y: [], Z: [] };
+  for (const c of picked) dims[c[0]].push(c);
+  let code = '';
+  const conf = {};
+  for (const d of AXES) {
+    const votes = dims[d];
+    const counts = {};
+    for (const v of votes) counts[v] = (counts[v] || 0) + 1;
+    let top = votes[0], best = -1;
+    for (const v of votes) { if (counts[v] > best) { best = counts[v]; top = v; } }  // 并列时取最先出现的（同 Python Counter.most_common）
+    const ratio = best / votes.length;
+    const tie = Object.values(counts).filter(function (n) { return n === best; }).length > 1;
+    let level, note;
+    if (tie) { top = votes[votes.length - 1]; level = '边缘'; note = '该维选项分散（平票），取最近一次作答'; }
+    else if (ratio >= 5 / 6) { level = '高'; note = '各题回答一致'; }
+    else if (ratio >= 2 / 3) { level = '中'; note = '多数题一致'; }
+    else { level = '边缘'; note = '该维未过半，倾向不稳定'; }
+    code += top;
+    const sortedVotes = {};
+    Object.keys(counts).sort().forEach(function (k) { sortedVotes[k] = counts[k]; });
+    conf[d] = { state: top, votes: sortedVotes, level: level, note: note };
+  }
+  return { code: code, conf: conf };
+}
+
+function pairAxisScore(a, b, kind) {
+  if (a === b) return PAIR_SAME;
+  if (kind === 'Z') {
+    if (a + '|' + b in PAIR_Z) return PAIR_Z[a + '|' + b];
+    if (b + '|' + a in PAIR_Z) return PAIR_Z[b + '|' + a];
+    return PAIR_CONFLICT;
+  }
+  if (PAIR_LINEAR.has(a + '|' + b) || PAIR_LINEAR.has(b + '|' + a)) return PAIR_ADJ;
+  return PAIR_CONFLICT;
+}
+
+function compareCodes(c1, c2, phase) {
+  const x1 = c1.slice(0, 2), y1 = c1.slice(2, 4), z1 = c1.slice(4, 6);
+  const x2 = c2.slice(0, 2), y2 = c2.slice(2, 4), z2 = c2.slice(4, 6);
+  const xs = pairAxisScore(x1, x2, 'X'), ys = pairAxisScore(y1, y2, 'Y'), zs = pairAxisScore(z1, z2, 'Z');
+  const S = (xs + ys) / 2;
+  const V_raw = zs;
+  let V = V_raw + (phase === 'growth' ? 10 : phase === 'stock' ? -10 : 0);
+  V = Math.max(0, Math.min(100, V));
+  const T = Math.floor(Math.sqrt(S * V) + 0.5);
+  const hiS = S >= 60 ? 'hi' : 'lo', hiV = V >= 60 ? 'hi' : 'lo';
+  const QUAD = {
+    'hi|hi': ['🌟 黄金搭档', '处得来又同路，可长期绑定（合伙、婚姻、共创）'],
+    'hi|lo': ['🍻 酒肉战友', '聊得投机、能互相担保，但账本不同，走不到一个终点'],
+    'lo|hi': ['🧭 同道不同频', '理念一致但处不来，适合隔空合作，别同处一室'],
+    'lo|lo': ['🌫️ 一程之伴', '能同路一段、不能同路一生；交易可以，托付不行']
+  };
+  const q = QUAD[hiS + '|' + hiV];
+  const grade = T >= 85 ? '极佳' : T >= 70 ? '良好' : T >= 55 ? '一般' : T >= 40 ? '较低' : '困难';
+  return { X: xs, Y: ys, Z: zs, S: S, V: V, V_raw: V_raw, T: T, grade: grade, quad: q[0], note: q[1], phase: phase || null };
+}
+/* ==SCORING-END== */
+
+/* ---------------- 应用层（不影响计分，不入差分闸） ---------------- */
+const D = LEW27_DATA;
+const $app = document.getElementById('app');
+const esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+const beastOf = function (code) { return D.beasts[code]; };
+const chapterOf = function (b) { return D.chapters[b.chapter]; };
+const dimName = function (state) { return D.dimensions[state[0]][state].name; };
+const DISCLAIMER = '本结果为倾向性人格描述，非能力评估、非心理/医学诊断，不用于招聘筛选或重大决策的唯一依据。';
+const store = { mode: 9, idx: 0, picked: [], lastCode: null };
+
+function disclaimerHTML() { return '<p class="disclaimer">' + esc(DISCLAIMER) + '</p>'; }
+
+function viewHome() {
+  $app.innerHTML =
+    '<div class="card">' +
+      '<h2>先测再说</h2>' +
+      '<p class="dim" style="margin:0 0 14px">凭第一反应选，不选「应该」的答案，不选「最理想的自己」。27 型不分高低，每型都有优势与代价。</p>' +
+      '<button class="primary" data-go="quiz" data-mode="9">开始快测 · 9 题（约 3 分钟）</button>' +
+      '<button data-go="quiz" data-mode="18">开始深测 · 18 题（约 6 分钟，同维度加测更稳）</button>' +
+    '</div>' +
+    '<div class="card">' +
+      '<h2>其它入口</h2>' +
+      '<div class="row">' +
+        '<button data-go="pair" style="text-align:center">双人合盘</button>' +
+        '<button data-go="list" style="text-align:center">27 型速查</button>' +
+      '</div>' +
+      (store.lastCode ? '<button class="ghost" data-go="result" data-code="' + store.lastCode + '">回到上次结果（' + store.lastCode + '）</button>' : '') +
+    '</div>' +
+    '<div class="card">' +
+      '<h2>这是什么</h2>' +
+      '<p class="dim" style="margin:0">三个坐标：<b>X 个体性格</b>（怎么做事）× <b>Y 亲密关系</b>（怎么相处）× <b>Z 社会资源</b>（怎么获取与分配），每轴三态，3×3×3 = 27 型，每型一只代言兽，按九章分组。九章只是记忆意象，不做命理、不推运势。</p>' +
+      '<p class="note">数据版本 ' + esc(D.meta.edition) + '（' + esc(D.meta.edition_date) + '）· 技能版本 ' + esc(D.meta.version) + '</p>' +
+    '</div>';
+}
+
+function viewQuiz() {
+  const qs = store.mode === 9 ? D.questions.standard_9 : D.questions.extended_18;
+  const q = qs[store.idx];
+  const pct = Math.round((store.idx / qs.length) * 100);
+  let html = '<div class="prog"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="card">' +
+    '<h2>第 ' + (store.idx + 1) + ' / ' + qs.length + ' 题　·　' + esc(store.mode === 9 ? '快测' : '深测') + '</h2>' +
+    '<p class="q">' + esc(q.question) + '</p>';
+  q.options.forEach(function (o, i) {
+    html += '<button data-pick="' + esc(o.score) + '">' + 'ABC'[i] + '. ' + esc(o.text) + '</button>';
+  });
+  html += '<button class="ghost" data-go="home">放弃，回首页</button></div>';
+  $app.innerHTML = html;
+}
+
+function confidenceLine(conf) {
+  const hold = { '高': 'hi', '中': 'mid', '边缘': 'low' };
+  return '<p class="conf">判读置信度 —— ' + AXES.map(function (d) {
+    return d + '：<span class="' + hold[conf[d].level] + '">' + conf[d].level + '</span>';
+  }).join(' / ') + '</p>';
+}
+
+function cardHTML(code, conf, name) {
+  const b = beastOf(code), ch = chapterOf(b);
+  let html = '<div class="card">' +
+    '<h2>' + (name ? esc(name) + ' 的 27 兽人格卡' : '27 兽人格卡') + '</h2>' +
+    '<div class="big">' + esc(b.animal) + ' ' + esc(b.name) + '</div>' +
+    '<div class="mono dim" style="margin:2px 0 10px">' + code + '　·　' + esc(ch.emoji + ' ' + ch.name) + '　·　关键词 ' + esc(b.keyword) + '</div>' +
+    '<div class="quote">「' + esc(b.tagline) + '」</div>';
+  html += '<div class="kv"><span>X 个体性格</span><span><b>' + esc(dimName(code.slice(0, 2))) + '</b>（' + code.slice(0, 2) + '）</span></div>' +
+          '<div class="kv"><span>Y 亲密关系</span><span><b>' + esc(dimName(code.slice(2, 4))) + '</b>（' + code.slice(2, 4) + '）</span></div>' +
+          '<div class="kv"><span>Z 社会资源</span><span><b>' + esc(dimName(code.slice(4, 6))) + '</b>（' + code.slice(4, 6) + '）</span></div>' +
+          '<div style="height:10px"></div>' +
+          (conf ? confidenceLine(conf) : '') +
+          '<h3>这是谁</h3><p style="margin:0;font-size:14.5px">' + esc(b.desc) + '</p>' +
+          '<h3>天生优势</h3><ul>' + b.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+          '<h3>盲区（看到即改）</h3><ul>' + b.weaknesses.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+          '<h3>常见落点</h3><p style="margin:0;font-size:14px">' + esc(b.career) + '</p>' +
+          '<h3>关系模式</h3><p style="margin:0;font-size:14px">' + esc(b.relationship) + '</p>' +
+          '<h3>一句忠告</h3><p style="margin:0;font-size:14.5px">' + esc(b.advice) + '</p>' +
+          '<h3>兽之语</h3><p class="quote">' + esc(b.wisdom) + '</p>' +
+          disclaimerHTML() +
+          '</div>';
+  return html;
+}
+
+function shareText(code, name) {
+  const b = beastOf(code), ch = chapterOf(b);
+  const tag = code.slice(0, 2) + '/' + code.slice(2, 4) + '/' + code.slice(4, 6);
+  return '我的 27 兽人格：' + b.animal + ' ' + b.name + '（' + code + '）\n' +
+    tag + ' → ' + dimName(code.slice(0, 2)) + ' × ' + dimName(code.slice(2, 4)) + ' × ' + dimName(code.slice(4, 6)) + '\n' +
+    '「' + b.tagline + '」' + ch.emoji + ch.name + ' · ' + b.keyword + '\n' +
+    '—— Lew27 人格测评 · L 版（刘师人学）';
+}
+
+function viewResult(code, conf, name) {
+  $app.innerHTML = cardHTML(code, conf, name) +
+    '<div class="card"><h2>下一步</h2>' +
+    '<button data-copy="' + code + '">复制分享文案</button>' +
+    '<div class="row">' +
+      '<button data-go="pair" data-code="' + code + '" style="text-align:center">和另一个人合盘</button>' +
+      '<button data-go="quiz" data-mode="' + store.mode + '" style="text-align:center">再测一次</button>' +
+    '</div>' +
+    '<button class="ghost" data-go="home">回首页</button></div>';
+}
+
+function viewPair(prefill) {
+  $app.innerHTML =
+    '<div class="card"><h2>双人合盘</h2>' +
+    '<p class="dim" style="margin:0 0 12px">两个人的兽码（如 X1Y1Z1）。分栏看两件事：处不处得来（S）、走不走得到一处（V）。</p>' +
+    '<input id="c1" placeholder="第一个兽码，如 X1Y1Z1" value="' + esc(prefill || '') + '" maxlength="6" autocapitalize="characters">' +
+    '<div style="height:10px"></div>' +
+    '<input id="c2" placeholder="第二个兽码，如 X3Y2Z3" maxlength="6" autocapitalize="characters">' +
+    '<div style="height:12px"></div>' +
+    '<button class="primary" id="doPair">开始合盘</button>' +
+    '<button class="ghost" data-go="home">回首页</button>' +
+    '</div><div id="pairOut"></div>';
+}
+
+function pairHTML(r, c1, c2) {
+  const b1 = beastOf(c1), b2 = beastOf(c2);
+  return '<div class="card"><h2>合盘结果</h2>' +
+    '<div style="font-size:15px;font-weight:600">' + esc(b1.animal + ' ' + b1.name) + '（' + c1 + '）</div>' +
+    '<div class="dim" style="margin-bottom:10px">× ' + esc(b2.animal + ' ' + b2.name) + '（' + c2 + '）</div>' +
+    '<div class="kv"><span>单轴</span><span>X ' + r.X + ' ｜ Y ' + r.Y + ' ｜ Z ' + r.Z + '</span></div>' +
+    '<div class="kv"><span>相处指数 S</span><span><b>' + r.S + '</b>（处不处得来）</span></div>' +
+    '<div class="kv"><span>同向指数 V</span><span><b>' + r.V + '</b>（走不走得到一处）' + (r.phase ? '　<span class="badge">相位 ' + (r.phase === 'growth' ? '增量期' : '存量期') + ' ' + r.V_raw + '→' + r.V + '</span>' : '') + '</span></div>' +
+    '<div class="kv"><span>综合 T</span><span><b>' + r.T + '</b>（' + r.grade + '）</span></div>' +
+    '<div class="quote">' + esc(r.quad) + ' —— ' + esc(r.note) + '</div>' +
+    '<p class="note">结论要落到「能不能一起做什么」，而不是「你们配不配」。两栏不许合并成一个总分。</p>' +
+    disclaimerHTML() + '</div>';
+}
+
+function viewList() {
+  const codes = Object.keys(D.beasts);
+  let html = '<div class="card"><h2>27 型速查</h2><div class="grid">';
+  codes.forEach(function (c) {
+    const b = beastOf(c);
+    html += '<button data-go="result" data-code="' + c + '"><b>' + esc(b.animal) + ' ' + esc(b.name) + '</b>' + c + '</button>';
+  });
+  html += '</div><p class="note">点任一型看完整卡。27 型不分高低。</p></div>' +
+    '<div class="card"><h2>三维与九章</h2>';
+  AXES.forEach(function (a) {
+    html += '<h3>' + a + ' 轴</h3><ul>' + Object.keys(D.dimensions[a]).map(function (k) {
+      const v = D.dimensions[a][k];
+      return '<li><b>' + k + ' ' + esc(v.name) + '</b>：' + esc(v.desc) + '</li>';
+    }).join('') + '</ul>';
+  });
+  html += '<h3>九章</h3><ul>' + Object.keys(D.chapters).map(function (k) {
+    const v = D.chapters[k];
+    return '<li>' + esc(v.emoji) + ' <b>' + esc(v.name) + '</b>：' + esc(v.desc) + '</li>';
+  }).join('') + '</ul><button class="ghost" data-go="home" style="margin-top:12px">回首页</button></div>';
+  $app.innerHTML = html;
+}
+
+function startQuiz(mode) { store.mode = Number(mode) || 9; store.idx = 0; store.picked = []; viewQuiz(); }
+
+function pick(score) {
+  const qs = store.mode === 9 ? D.questions.standard_9 : D.questions.extended_18;
+  store.picked.push(score);
+  store.idx++;
+  if (store.idx >= qs.length) {
+    const r = scorePicked(store.picked);
+    store.lastCode = r.code;
+    viewResult(r.code, r.conf, '');
+  } else { viewQuiz(); }
+}
+
+$app.addEventListener('click', function (e) {
+  const el = e.target.closest('button');
+  if (!el) return;
+  if (el.dataset.go === 'quiz') return startQuiz(el.dataset.mode);
+  if (el.dataset.go === 'home') return viewHome();
+  if (el.dataset.go === 'list') return viewList();
+  if (el.dataset.go === 'pair') return viewPair(el.dataset.code || '');
+  if (el.dataset.go === 'result') { const c = el.dataset.code; return viewResult(c, null, ''); }
+  if (el.dataset.pick) return pick(el.dataset.pick);
+  if (el.dataset.copy) {
+    const txt = shareText(el.dataset.copy, '');
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { el.textContent = '已复制 ✅'; });
+    else { el.textContent = txt; }
+    setTimeout(function () { el.textContent = '复制分享文案'; }, 1600);
+    return;
+  }
+  if (el.id === 'doPair') {
+    const c1 = (document.getElementById('c1').value || '').trim().toUpperCase();
+    const c2 = (document.getElementById('c2').value || '').trim().toUpperCase();
+    const out = document.getElementById('pairOut');
+    if (!D.beasts[c1] || !D.beasts[c2]) {
+      out.innerHTML = '<div class="card"><p style="margin:0;color:#e2596b">兽码不存在。应为 X1Y1Z1 这样的 6 位码，27 型之一。</p></div>';
+      return;
+    }
+    out.innerHTML = pairHTML(compareCodes(c1, c2, null), c1, c2);
+    return;
+  }
+});
+
+viewHome();
+</script>
+</body>
+</html>

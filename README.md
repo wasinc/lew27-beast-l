@@ -42,6 +42,12 @@ python3 scripts/lw27.py list                    # 27 型速查
 python3 scripts/lw27.py check                   # 数据自检
 ```
 
+### 网页版（推荐给被测者本人）
+
+直接用浏览器打开 **`web/index.html`** —— 单文件、离线、零依赖、手机优先。做题、出卡、复制分享文案、双人合盘、27 型速查都在里面。
+
+网页版的数据由 `scripts/build_web.py` 从 `references/*.json` 注入生成，**不允许手写数据**；改了兽型或题库必须重跑生成器，再用差分测试确认网页版与 CLI 结果逐位一致。
+
 - `--mode 9` 快测（约 3 分钟）/ `--mode 18` 深测（约 6 分钟，同维度加测，结果更稳）
 - 答案解析支持四种写法：`1A 2B 3C…`、`1A,2B,3C`、`ABCABCABC`、`X1,Y2,Z3,…`
 - `--format md|txt|json`（pair 为 `txt|json`），`--out 文件` 落盘
@@ -77,24 +83,35 @@ python3 scripts/lw27.py pair X1Y1Z2 X3Y2Z3
 ```
 lew27-beast-l/
 ├── SKILL.md                    # Agent 技能定义（放根目录：一套文件既是文档也是技能）
-├── scripts/lw27.py             # 引擎：题库/计分/出卡/合盘（零依赖）
+├── scripts/
+│   ├── lw27.py                 # 引擎：题库/计分/出卡/合盘（零依赖）
+│   └── build_web.py            # 把数据注入网页模板，生成单文件 web/index.html
 ├── references/
-│   ├── beasts-27.json          # 27 型数据（12 字段 × 双语待补）← 改内容只动这里
+│   ├── beasts-27.json          # 27 型数据（12 字段）← 改内容只动这里
 │   ├── questions-9-18.json     # 9 题快测 + 18 题深测题库
 │   ├── types-quickref.md       # 27 型速查表（由数据生成，勿手改）
 │   └── interpretation-guide.md # 解读规范、置信度讲法、七条红线
 ├── templates/                  # 报告的 md / txt 模板
-└── tests/test_lw27.py          # 自测闸：90 项检查，零依赖
+├── web/
+│   ├── index.template.html     # 网页模板（含计分代码切片，与 Python 等价）
+│   └── index.html              # 生成产物：单文件离线网页，直接双击可用
+└── tests/
+    ├── test_lw27.py            # 闸 1 · 自测：91 项检查，零依赖
+    └── test_web_parity.py      # 闸 2 · 网页版与 CLI 逐位一致（需要 node）
 ```
 
-## 六、验证
+## 六、验证（两道闸，缺一不可）
 
 ```bash
-python3 tests/test_lw27.py    # 90 项：数据完整性 / 题库结构 / 解析容错 / 计分 / 27 型渲染 / 合盘 / CLI
-python3 scripts/lw27.py check # 数据自检（含 27 型渲染全覆盖与免责声明哨兵）
+python3 scripts/build_web.py            # 改过数据后必须先重新生成网页
+python3 tests/test_lw27.py              # 闸 1：91 项，零依赖
+python3 tests/test_web_parity.py        # 闸 2：1800 组差分，需要 node
+python3 scripts/build_web.py --check    # 确认 web/index.html 没落后于数据
 ```
 
-改题库或兽型数据后，两个命令都必须全绿再提交。
+闸 2 的做法：把 `web/index.html` 里的计分切片抽出来丢进 node，与 Python 跑同一串随机答案与兽码（含平票、未过半等极端分布），逐位比对**兽码、各轴状态、各轴置信度、票数、S/V/T/档位/四象限**，要求 0 差异。这道闸真实抓出过一个设计缺陷：早期置信度档位设成「≥2/3 高 / >1/2 中」，而在 3 票与 6 票的题量下**「中」永远算不出来**（死档），已改为「≥5/6 高 / ≥2/3 中 / 其余边缘」，三档均可达。
+
+改题库或兽型数据后，两道闸都必须全绿再提交。
 
 ## 七、数据版本
 
