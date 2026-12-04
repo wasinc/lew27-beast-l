@@ -1,0 +1,519 @@
+{
+  "standard_9": [
+    {
+      "id": 1,
+      "dimension": "X",
+      "question": "面对一个高回报但高风险的机会，你会：",
+      "options": [
+        {
+          "text": "全力投入，富贵险中求",
+          "score": "X1"
+        },
+        {
+          "text": "观望，等别人先试",
+          "score": "X2"
+        },
+        {
+          "text": "分析利弊，看情况再决定",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": "X",
+      "question": "你的做事风格更接近：",
+      "options": [
+        {
+          "text": "先干了再说，边做边调整",
+          "score": "X1"
+        },
+        {
+          "text": "谋定而后动，步步为营",
+          "score": "X2"
+        },
+        {
+          "text": "灵活应变，看情况切换模式",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "dimension": "X",
+      "question": "遇到困难时，你通常：",
+      "options": [
+        {
+          "text": "正面硬刚，不服输",
+          "score": "X1"
+        },
+        {
+          "text": "避其锋芒，等机会",
+          "score": "X2"
+        },
+        {
+          "text": "绕道而行，找其他路",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "dimension": "Y",
+      "question": "在亲密关系中，你更倾向于：",
+      "options": [
+        {
+          "text": "主导关系，做决定",
+          "score": "Y1"
+        },
+        {
+          "text": "配合对方，跟随",
+          "score": "Y2"
+        },
+        {
+          "text": "保持独立，各过各的",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "dimension": "Y",
+      "question": "当伴侣遇到困难时，你会：",
+      "options": [
+        {
+          "text": "帮他/她解决问题，主导过程",
+          "score": "Y1"
+        },
+        {
+          "text": "陪伴支持，让他/她决定",
+          "score": "Y2"
+        },
+        {
+          "text": "给建议，但不介入",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "dimension": "Y",
+      "question": "你理想的亲密状态是：",
+      "options": [
+        {
+          "text": "两个人融为一体",
+          "score": "Y1"
+        },
+        {
+          "text": "相互依赖，彼此需要",
+          "score": "Y2"
+        },
+        {
+          "text": "各自独立，偶尔相聚",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "dimension": "Z",
+      "question": "对待资源（金钱/人脉/信息），你更：",
+      "options": [
+        {
+          "text": "努力积累，牢牢掌控",
+          "score": "Z1"
+        },
+        {
+          "text": "善于利用现有资源，借力打力",
+          "score": "Z2"
+        },
+        {
+          "text": "主动创造价值，产生增量",
+          "score": "Z3"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "dimension": "Z",
+      "question": "你的成功主要来自：",
+      "options": [
+        {
+          "text": "守住已有，不犯错",
+          "score": "Z1"
+        },
+        {
+          "text": "抓住机会，顺势而为",
+          "score": "Z2"
+        },
+        {
+          "text": "创造价值，建设系统",
+          "score": "Z3"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "dimension": "Z",
+      "question": "面对竞争，你的策略是：",
+      "options": [
+        {
+          "text": "建立护城河，守护领地",
+          "score": "Z1"
+        },
+        {
+          "text": "找缝隙切入，分一杯羹",
+          "score": "Z2"
+        },
+        {
+          "text": "开拓新市场，做大蛋糕",
+          "score": "Z3"
+        }
+      ]
+    }
+  ],
+  "extended_18": [
+    {
+      "id": 1,
+      "dimension": "X",
+      "question": "面对一个高回报但高风险的机会，你会：",
+      "options": [
+        {
+          "text": "全力投入，富贵险中求",
+          "score": "X1"
+        },
+        {
+          "text": "观望，等别人先试",
+          "score": "X2"
+        },
+        {
+          "text": "分析利弊，看情况再决定",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "dimension": "X",
+      "question": "你的做事风格更接近：",
+      "options": [
+        {
+          "text": "先干了再说，边做边调整",
+          "score": "X1"
+        },
+        {
+          "text": "谋定而后动，步步为营",
+          "score": "X2"
+        },
+        {
+          "text": "灵活应变，看情况切换模式",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "dimension": "X",
+      "question": "遇到困难时，你通常：",
+      "options": [
+        {
+          "text": "正面硬刚，不服输",
+          "score": "X1"
+        },
+        {
+          "text": "避其锋芒，等机会",
+          "score": "X2"
+        },
+        {
+          "text": "绕道而行，找其他路",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "dimension": "Y",
+      "question": "在亲密关系中，你更倾向于：",
+      "options": [
+        {
+          "text": "主导关系，做决定",
+          "score": "Y1"
+        },
+        {
+          "text": "配合对方，跟随",
+          "score": "Y2"
+        },
+        {
+          "text": "保持独立，各过各的",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "dimension": "Y",
+      "question": "当伴侣遇到困难时，你会：",
+      "options": [
+        {
+          "text": "帮他/她解决问题，主导过程",
+          "score": "Y1"
+        },
+        {
+          "text": "陪伴支持，让他/她决定",
+          "score": "Y2"
+        },
+        {
+          "text": "给建议，但不介入",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "dimension": "Y",
+      "question": "你理想的亲密状态是：",
+      "options": [
+        {
+          "text": "两个人融为一体",
+          "score": "Y1"
+        },
+        {
+          "text": "相互依赖，彼此需要",
+          "score": "Y2"
+        },
+        {
+          "text": "各自独立，偶尔相聚",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "dimension": "Z",
+      "question": "对待资源（金钱/人脉/信息），你更：",
+      "options": [
+        {
+          "text": "努力积累，牢牢掌控",
+          "score": "Z1"
+        },
+        {
+          "text": "善于利用现有资源，借力打力",
+          "score": "Z2"
+        },
+        {
+          "text": "主动创造价值，产生增量",
+          "score": "Z3"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "dimension": "Z",
+      "question": "你的成功主要来自：",
+      "options": [
+        {
+          "text": "守住已有，不犯错",
+          "score": "Z1"
+        },
+        {
+          "text": "抓住机会，顺势而为",
+          "score": "Z2"
+        },
+        {
+          "text": "创造价值，建设系统",
+          "score": "Z3"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "dimension": "Z",
+      "question": "面对竞争，你的策略是：",
+      "options": [
+        {
+          "text": "建立护城河，守护领地",
+          "score": "Z1"
+        },
+        {
+          "text": "找缝隙切入，分一杯羹",
+          "score": "Z2"
+        },
+        {
+          "text": "开拓新市场，做大蛋糕",
+          "score": "Z3"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "dimension": "X",
+      "question": "你如何看待规则和传统？",
+      "options": [
+        {
+          "text": "规则是用来打破的，传统限制发展",
+          "score": "X1"
+        },
+        {
+          "text": "遵守规则才能少犯错误",
+          "score": "X2"
+        },
+        {
+          "text": "理解规则背后的逻辑，灵活运用",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "dimension": "X",
+      "question": "在团队中，你通常扮演什么角色？",
+      "options": [
+        {
+          "text": "冲锋陷阵的先锋",
+          "score": "X1"
+        },
+        {
+          "text": "稳守后方的支持者",
+          "score": "X2"
+        },
+        {
+          "text": "出谋划策的军师",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "dimension": "X",
+      "question": "面对变化时，你的第一反应是：",
+      "options": [
+        {
+          "text": "主动出击，趁乱获利",
+          "score": "X1"
+        },
+        {
+          "text": "先观察，等局势明朗再说",
+          "score": "X2"
+        },
+        {
+          "text": "快速调整，顺势而为",
+          "score": "X3"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "dimension": "Y",
+      "question": "你如何看待依赖和独立的关系？",
+      "options": [
+        {
+          "text": "依赖意味着失去主导权，不可接受",
+          "score": "Y1"
+        },
+        {
+          "text": "相互依赖是亲密关系的本质",
+          "score": "Y2"
+        },
+        {
+          "text": "保持独立是第一位的，依赖是危险的",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "dimension": "Y",
+      "question": "当与伴侣意见不合时，你通常会：",
+      "options": [
+        {
+          "text": "坚持自己的观点，说服对方",
+          "score": "Y1"
+        },
+        {
+          "text": "妥协退让，维持和谐",
+          "score": "Y2"
+        },
+        {
+          "text": "保留各自意见，互不干涉",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "dimension": "Y",
+      "question": "你认为理想伴侣最重要的特质是：",
+      "options": [
+        {
+          "text": "听从和支持你的决策",
+          "score": "Y1"
+        },
+        {
+          "text": "让你感到被爱和被需要",
+          "score": "Y2"
+        },
+        {
+          "text": "尊重你的个人空间和自由",
+          "score": "Y3"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "dimension": "Z",
+      "question": "你如何在职场中获取资源？",
+      "options": [
+        {
+          "text": "努力工作，建立自己的不可替代性",
+          "score": "Z1"
+        },
+        {
+          "text": "建立人脉，借他人之力",
+          "score": "Z2"
+        },
+        {
+          "text": "创新方法，开拓新价值",
+          "score": "Z3"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "dimension": "Z",
+      "question": "对于财富积累，你的理念是：",
+      "options": [
+        {
+          "text": "开源节流，积少成多",
+          "score": "Z1"
+        },
+        {
+          "text": "借力杠杆，以小博大",
+          "score": "Z2"
+        },
+        {
+          "text": "投资创造，增量分红",
+          "score": "Z3"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "dimension": "Z",
+      "question": "你如何看待竞争与合作的关系？",
+      "options": [
+        {
+          "text": "竞争优胜劣汰，必须成为赢家",
+          "score": "Z1"
+        },
+        {
+          "text": "在竞争中合作，在合作中获利",
+          "score": "Z2"
+        },
+        {
+          "text": "创造新格局，超越竞争",
+          "score": "Z3"
+        }
+      ]
+    }
+  ]
+}
